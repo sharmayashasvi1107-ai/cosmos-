@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>VOID // Personal Space Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Deepest Pitch-Black Universe Canvas -->
+  <canvas id="cosmos-canvas"></canvas>
+
+  <!-- Antigravity Cursor Star-Halo Overlay Canvas (always active across views) -->
+  <canvas id="cursor-canvas"></canvas>
+
+  <!-- Warp Transition Layer -->
+  <div id="warp-overlay" aria-hidden="true"></div>
+
+  <!-- Top Minimal Cosmic HUD -->
+  <header id="hud-bar">
+    <div class="hud-left">
+      <button id="brand-home-btn" class="brand-pill" type="button" title="Return to Cosmos">
+        <span class="brand-orb"></span>
+        <span class="brand-text">VOID<span class="brand-slash">//</span>OS</span>
+      </button>
+      <div id="hud-clock" class="hud-clock" title="Local Time">00:00:00</div>
+    </div>
+
+    <div class="hud-center" id="cosmos-search-wrap">
+      <div class="search-shell">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input
+          id="sphere-search"
+          type="text"
+          placeholder="Search any neuron or module..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="search-kbd" id="search-clear-hint">/</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <nav class="mode-switcher" aria-label="Primary Workspace Views">
+        <button id="nav-cosmos-btn" class="mode-btn active" data-view="cosmos" type="button">
+          <span class="mode-dot"></span>
+          Cosmos
+        </button>
+        <button id="nav-tracker-btn" class="mode-btn" data-view="tracker" type="button">
+          <span class="mode-dot cyan"></span>
+          Tracker
+        </button>
+        <button id="nav-planner-btn" class="mode-btn" data-view="planner" type="button">
+          <span class="mode-dot amber"></span>
+          Planner
+        </button>
+        <button id="nav-journal-btn" class="mode-btn" data-view="journal" type="button">
+          <span class="mode-dot gold"></span>
+          Journal
+        </button>
+        <button id="nav-vault-btn" class="mode-btn" data-view="vault" type="button">
+          <span class="mode-dot ice"></span>
+          Vault
+        </button>
+        <button id="nav-focus-btn" class="mode-btn" data-view="focus" type="button">
+          <span class="mode-dot emerald"></span>
+          Focus
+        </button>
+        <button id="nav-calendar-btn" class="mode-btn" data-view="calendar" type="button">
+          <span class="mode-dot violet"></span>
+          Calendar
+        </button>
+        <button id="nav-goals-btn" class="mode-btn" data-view="goals" type="button">
+          <span class="mode-dot mint"></span>
+          Goals
+        </button>
+        <button id="nav-webhub-btn" class="mode-btn" data-view="webhub" type="button">
+          <span class="mode-dot sky"></span>
+          Apps
+        </button>
+      </nav>
+      <button id="reset-camera-btn" class="hud-icon-btn" type="button" title="Center Cosmos Camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cosmos View Overlay Elements -->
+  <main id="cosmos-view" class="view-layer active">
+    <!-- Floating Node Labels Layer (positioned dynamically via JS from 3D projection) -->
+    <div id="planet-labels-layer"></div>
+
+    <!-- Bottom Subtle Controls Hint -->
+    <div class="cosmos-footer-hint">
+      <span>Click any neuron to fire impulse</span>
+      <span class="sep">•</span>
+      <span>Drag to rotate network</span>
+      <span class="sep">•</span>
+      <span>Scroll to zoom</span>
+      <span class="sep">•</span>
+      <span>Click <strong>Tracker</strong>, <strong>Planner</strong>, <strong>Vault</strong>, <strong>Focus</strong>, <strong>Calendar</strong> or <strong>Chrome</strong></span>
+    </div>
+
+    <!-- Sleek Side Inspector Card (like the right panel in reference image) -->
+    <aside id="node-inspector" class="inspector-panel hidden" aria-live="polite">
+      <div class="inspector-header">
+        <div class="inspector-badge" id="inspector-badge">SPHERE NODE</div>
+        <button id="inspector-close" class="inspector-close-btn" type="button" aria-label="Close Inspector">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="inspector-title-row">
+        <span id="inspector-orb" class="inspector-orb"></span>
+        <div>
+          <h2 id="inspector-title">Sphere</h2>
+          <p id="inspector-subtitle" class="inspector-subtitle">Awaiting task assignment</p>
+        </div>
+      </div>
+      <div class="inspector-body" id="inspector-body"></div>
+      <div class="inspector-connections">
+        <div class="inspector-section-label">Connected Spheres</div>
+        <div id="inspector-links" class="inspector-links"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Personalised Tracker Page -->
+  <section id="tracker-view" class="view-layer" aria-hidden="true">
+    <div class="tracker-shell">
+      <!-- Tracker Top Command Bar -->
+      <div class="tracker-topbar">
+        <div class="tracker-title-block">
+          <button id="back-to-cosmos-btn" class="back-cosmos-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5m6-6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Cosmos</span>
+          </button>
+          <div>
+            <div class="eyebrow-tag">SPHERE 01 // PERSONAL TELEMETRY</div>
+            <h1>Personalised Tracker</h1>
+          </div>
+        </div>
+
+        <div class="tracker-actions">
+          <div class="date-navigator" aria-label="Log Date Selector">
+            <button id="date-prev-btn" class="date-step-btn" type="button" title="Previous Day">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <input id="active-date-input" type="date" class="date-input" />
+            <button id="date-today-btn" class="date-today-btn" type="button">Today</button>
+            <button id="date-next-btn" class="date-step-btn" type="button" title="Next Day">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="new-tracker-btn" class="primary-glow-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            </svg>
+            <span>Add Activity</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary KPI Strip + Combined Overview -->
+      <div class="summary-grid" id="tracker-summary-grid"></div>
+
+      <!-- Filter & Data Controls -->
+      <div class="tracker-toolbar">
+        <div class="filter-pills" id="tracker-filter-pills">
+          <button class="filter-pill active" data-filter="all" type="button">All Activities</button>
+          <button class="filter-pill" data-filter="hours" type="button">Hours / Day</button>
+          <button class="filter-pill" data-filter="boolean" type="button">Yes / No</button>
+        </div>
+
+        <div class="range-and-data">
+          <div class="range-pills" id="global-range-pills" title="Default Graph Window">
+            <button class="range-pill" data-range="7" type="button">7D</button>
+            <button class="range-pill active" data-range="14" type="button">14D</button>
+            <button class="range-pill" data-range="30" type="button">30D</button>
+          </div>
+          <button id="export-data-btn" class="subtle-btn" type="button" title="Export Tracker JSON">Export</button>
+          <button id="import-data-btn" class="subtle-btn" type="button" title="Import Tracker JSON">Import</button>
+          <input id="import-file-input" type="file" accept="application/json" hidden />
+          <button id="clear-data-btn" class="subtle-btn danger" type="button" title="Clear All Trackers">Clear</button>
+        </div>
+      </div>
+
+      <!-- Trackers Grid -->
+      <div class="trackers-grid" id="trackers-grid"></div>
+    </div>
+  </section>
+
+  <!-- Vault Sphere View (Lock + Notes + Personal Journal) -->
+  <section id="vault-view" class="view-layer module-view" aria-hidden="true"></section>
+
+  <!-- Focus Sphere View (Task Lists + Timer + Stopwatch) -->
+  <section id="focus-view" class="view-layer module-view" aria-hidden="true"></section>
+
+  <!-- Calendar Sphere View (Monthly Calendar + Important Dates) -->
+  <section id="calendar-view" class="view-layer module-view" aria-hidden="true"></section>
+
+  <!-- Planner Sphere View (Templates + Apple Pencil + Typing) -->
+  <section id="planner-view" class="view-layer module-view" aria-hidden="true"></section>
+
+  <!-- Journal Sphere View (Templates + Apple Pencil + Typing + Moods) -->
+  <section id="journal-view" class="view-layer module-view" aria-hidden="true"></section>
+
+  <!-- Goals & Milestones Sphere View -->
+  <section id="goals-view" class="view-layer module-view" aria-hidden="true"></section>
+
+  <!-- Apps & Web Hub Sphere View -->
+  <section id="webhub-view" class="view-layer module-view" aria-hidden="true"></section>
+
+  <!-- Create / Edit Tracker Modal -->
+  <div id="tracker-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow-tag">CONFIGURE ACTIVITY</div>
+          <h2 id="modal-title">Add Activity</h2>
+        </div>
+        <button id="modal-close-btn" class="inspector-close-btn" type="button" aria-label="Close Modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="tracker-form" class="modal-form">
+        <input type="hidden" id="form-tracker-id" />
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="form-tracker-name">Activity Name</label>
+            <input
+              id="form-tracker-name"
+              type="text"
+              maxlength="42"
+              placeholder="e.g. Deep Work, Gym, Reading, Coding..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="form-tracker-start">Starts From</label>
+            <input
+              id="form-tracker-start"
+              type="date"
+              class="date-input"
+              style="padding:10px 12px;border-radius:11px;background:#000000;border:1px solid rgba(148,163,184,0.22)"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Tracking Method</label>
+            <div class="segmented-choice" id="form-type-choice">
+              <button type="button" class="seg-btn active" data-value="hours">
+                <span class="seg-title">Hours / Day</span>
+                <span class="seg-sub">Log time duration</span>
+              </button>
+              <button type="button" class="seg-btn" data-value="boolean">
+                <span class="seg-title">Yes / No</span>
+                <span class="seg-sub">Daily habit check</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" id="goal-field-group">
+            <label for="form-tracker-goal">Daily Target (Hours)</label>
+            <input
+              id="form-tracker-goal"
+              type="number"
+              min="0.25"
+              max="24"
+              step="0.25"
+              value="2"
+              placeholder="e.g. 2.5"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Default Graph Style</label>
+          <div class="chart-choice-grid" id="form-chart-choice">
+            <button type="button" class="chart-choice-btn active" data-value="area">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 17l5-5 4 3 9-9v13H3z" stroke-linejoin="round" />
+              </svg>
+              <span>Area Curve</span>
+            </button>
+            <button type="button" class="chart-choice-btn" data-value="bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 19v-6m5 6V9m5 10v-8m5 8V5" stroke-linecap="round" />
+              </svg>
+              <span>Bar Chart</span>
+            </button>
+            <button type="button" class="chart-choice-btn" data-value="heatmap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="4" height="4" rx="1" />
+                <rect x="10" y="4" width="4" height="4" rx="1" />
+                <rect x="16" y="4" width="4" height="4" rx="1" />
+                <rect x="4" y="10" width="4" height="4" rx="1" />
+                <rect x="10" y="10" width="4" height="4" rx="1" />
+                <rect x="16" y="10" width="4" height="4" rx="1" />
+                <rect x="4" y="16" width="4" height="4" rx="1" />
+                <rect x="10" y="16" width="4" height="4" rx="1" />
+                <rect x="16" y="16" width="4" height="4" rx="1" />
+              </svg>
+              <span>Dot Matrix</span>
+            </button>
+            <button type="button" class="chart-choice-btn" data-value="ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="8" stroke-opacity="0.3" />
+                <path d="M12 4a8 8 0 1 1-6.93 12" stroke-linecap="round" />
+              </svg>
+              <span>Orbit Ring</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Sphere Glow Color</label>
+          <div class="color-swatches" id="form-color-choice">
+            <button type="button" class="swatch active" data-color="#38bdf8" style="--swatch:#38bdf8" aria-label="Ice Cyan"></button>
+            <button type="button" class="swatch" data-color="#a855f7" style="--swatch:#a855f7" aria-label="Nebula Violet"></button>
+            <button type="button" class="swatch" data-color="#34d399" style="--swatch:#34d399" aria-label="Aurora Emerald"></button>
+            <button type="button" class="swatch" data-color="#fbbf24" style="--swatch:#fbbf24" aria-label="Solar Amber"></button>
+            <button type="button" class="swatch" data-color="#fb7185" style="--swatch:#fb7185" aria-label="Supernova Rose"></button>
+            <button type="button" class="swatch" data-color="#f8fafc" style="--swatch:#f8fafc" aria-label="Starlight White"></button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel-btn" class="subtle-btn">Cancel</button>
+          <button type="submit" class="primary-glow-btn" id="modal-submit-btn">Save Activity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
