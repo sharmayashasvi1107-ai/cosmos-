@@ -2578,6 +2578,24 @@ body.module-active #cosmos-search-wrap {
   height: 100%;
 }
 
+.garden-island-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.1), rgba(2, 6, 12, 0.92) 70%);
+  border: 1px solid rgba(110, 231, 183, 0.22);
+}
+
+#garden-iso-canvas {
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
 /* Touch / Apple Pencil friendly minimum targets on tablets */
 @media (pointer: coarse) {
   .mode-btn,
