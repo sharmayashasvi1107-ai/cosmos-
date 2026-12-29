@@ -8,6 +8,7 @@ import { createPlannerController } from './planner.js';
 import { createJournalController } from './journal.js';
 import { createGoalsController } from './goals.js';
 import { createWebHubController } from './webhub.js';
+import { createGardenController } from './garden.js';
 
 const APP_BINDINGS_KEY = 'cosmic_terminal_app_bindings_v1';
 
@@ -55,6 +56,7 @@ const plannerView = document.getElementById('planner-view');
 const journalView = document.getElementById('journal-view');
 const goalsView = document.getElementById('goals-view');
 const webhubView = document.getElementById('webhub-view');
+const gardenView = document.getElementById('garden-view');
 const warpOverlay = document.getElementById('warp-overlay');
 
 const navButtons = Array.from(document.querySelectorAll('.mode-switcher .mode-btn'));
@@ -144,9 +146,15 @@ const vaultController = createVaultController({
   onNotify: showToast,
 });
 
+const gardenController = createGardenController({
+  onBackToCosmos: () => switchView('cosmos'),
+  onNotify: showToast,
+});
+
 const focusController = createFocusController({
   onBackToCosmos: () => switchView('cosmos'),
   onNotify: showToast,
+  onSessionComplete: () => gardenController.growActiveSapling('Focus Session'),
 });
 
 const calendarController = createCalendarController({
@@ -184,6 +192,7 @@ const VIEW_MAP = {
   calendar: calendarView,
   goals: goalsView,
   webhub: webhubView,
+  garden: gardenView,
 };
 
 function switchView(target) {
@@ -220,6 +229,7 @@ function switchView(target) {
     else if (target === 'calendar') calendarController.open();
     else if (target === 'goals') goalsController.open();
     else if (target === 'webhub') webhubController.open();
+    else if (target === 'garden') gardenController.open();
 
     setTimeout(() => {
       warpOverlay.classList.remove('active');

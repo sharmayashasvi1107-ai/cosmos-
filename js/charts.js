@@ -36,13 +36,22 @@ function moveTooltip(e, tooltipEl) {
 function getSeriesValues(tracker, dateKeys) {
   return dateKeys.map((key) => {
     const raw = tracker.logs?.[key];
-    if (tracker.type === 'hours') {
+    if (tracker.type === 'hours' || tracker.type === 'sleep') {
       const val = typeof raw === 'number' && raw > 0 ? raw : 0;
       return {
         key,
         label: formatShortDate(key),
         value: val,
         display: `${val.toFixed(val % 1 === 0 ? 0 : 2)} hrs`,
+      };
+    }
+    if (tracker.type === 'count') {
+      const val = typeof raw === 'number' && raw > 0 ? Math.round(raw) : 0;
+      return {
+        key,
+        label: formatShortDate(key),
+        value: val,
+        display: `${val} Qs`,
       };
     }
     const status = raw === true ? 1 : raw === false ? -1 : 0;

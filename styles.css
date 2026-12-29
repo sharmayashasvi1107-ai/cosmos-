@@ -2451,6 +2451,133 @@ body.module-active #cosmos-search-wrap {
   white-space: nowrap;
 }
 
+/* Sleep Arc, Motivation Banner & Garden */
+.sleep-row {
+  justify-content: center;
+  padding: 8px 12px;
+}
+
+.sleep-arc-widget {
+  width: 100%;
+  max-width: 280px;
+  touch-action: none;
+}
+
+.sleep-arc-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.motivation-banner {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--text-secondary);
+}
+
+.motivation-banner.tone-good {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+  color: #a7f3d0;
+}
+
+.motivation-banner.tone-mid {
+  border-color: rgba(253, 230, 138, 0.35);
+  background: rgba(253, 230, 138, 0.08);
+  color: #fde68a;
+}
+
+.motivation-banner.tone-warn {
+  border-color: rgba(251, 113, 133, 0.35);
+  background: rgba(251, 113, 133, 0.08);
+  color: #fecdd3;
+}
+
+.garden-surprise-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(110, 231, 183, 0.09);
+  border: 1px solid rgba(110, 231, 183, 0.38);
+  font-size: 0.86rem;
+}
+
+.garden-status-bar {
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.garden-land-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.garden-plot-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(5, 10, 12, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.garden-plot-card:hover {
+  border-color: rgba(110, 231, 183, 0.45);
+  transform: translateY(-2px);
+}
+
+.garden-plot-card.active-plot {
+  border-color: #34d399;
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.22);
+}
+
+.plot-head,
+.plot-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.plot-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.plot-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.plot-visual {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.garden-svg {
+  width: 100%;
+  height: 100%;
+}
+
 /* Touch / Apple Pencil friendly minimum targets on tablets */
 @media (pointer: coarse) {
   .mode-btn,

@@ -89,7 +89,7 @@ function formatStopwatchMs(ms) {
   return `${m}:${s}.${cs}`;
 }
 
-export function createFocusController({ onBackToCosmos, onNotify }) {
+export function createFocusController({ onBackToCosmos, onNotify, onSessionComplete }) {
   const container = document.getElementById('focus-view');
   const state = loadFocusState();
 
@@ -147,6 +147,7 @@ export function createFocusController({ onBackToCosmos, onNotify }) {
           persist();
           playBellChime();
           onNotify?.('Focus timer complete!');
+          onSessionComplete?.();
           render();
           return;
         }
@@ -190,6 +191,7 @@ export function createFocusController({ onBackToCosmos, onNotify }) {
         persist();
         playBellChime();
         onNotify?.('Focus timer complete!');
+        onSessionComplete?.();
       }
       rafId = requestAnimationFrame(loop);
     };

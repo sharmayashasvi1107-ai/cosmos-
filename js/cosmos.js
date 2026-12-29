@@ -168,6 +168,18 @@ function buildNeuralNetwork() {
       nucleusColor: '#fde68a',
       pos: { x: -165, y: 295, z: 260 },
     },
+    {
+      id: 'garden',
+      label: 'Garden',
+      subtitle: 'Study-Powered Surprise Flowers',
+      badge: 'ACTIVE NEURON',
+      status: 'active',
+      radius: hubRadiusSec * 0.94,
+      color: '#34d399',
+      deepColor: '#064e3b',
+      nucleusColor: '#fde68a',
+      pos: { x: 250, y: -260, z: 220 },
+    },
   ];
 
   let seed = 9521;

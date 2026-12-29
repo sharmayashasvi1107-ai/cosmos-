@@ -110,7 +110,11 @@ export function saveTrackers(trackers) {
 
 export function isDaySuccess(tracker, val) {
   if (tracker.type === 'boolean') return val === true;
-  if (typeof val !== 'number' || val <= 0) return false;
+  if (typeof val !== 'number' || val < 0) return false;
+  if (tracker.direction === 'less') {
+    return tracker.goal > 0 ? val <= tracker.goal : val === 0;
+  }
+  if (val <= 0) return false;
   return tracker.goal > 0 ? val >= tracker.goal : val > 0;
 }
 
@@ -125,7 +129,7 @@ export function computeTrackerStats(tracker, anchorDateKey, rangeDays = 14) {
 
   for (const k of keys) {
     const v = tracker.logs?.[k];
-    if (tracker.type === 'hours') {
+    if (tracker.type === 'hours' || tracker.type === 'sleep' || tracker.type === 'count') {
       const num = typeof v === 'number' ? v : 0;
       totalHours += num;
       if (num > 0) loggedDays++;
