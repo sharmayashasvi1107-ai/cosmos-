@@ -282,7 +282,7 @@ function buildNeuralNetwork() {
 
   function createNodeMeta(base, idx) {
     // Dense sparkling crystalline dust speckles embedded inside soma skin
-    const speckleCount = base.isHub ? 115 : Math.max(18, Math.round(base.radius * 3.4));
+    const speckleCount = base.isHub ? 42 : Math.max(8, Math.round(base.radius * 0.8));
     const speckles = [];
     for (let s = 0; s < speckleCount; s++) {
       const a = rand() * Math.PI * 2;
@@ -347,9 +347,9 @@ function buildNeuralNetwork() {
     );
   });
 
-  // 52 varied-scale neurons placed along a 3D Golden-Ratio (φ) spiral volume
+  // 36 varied-scale neurons placed along a 3D Golden-Ratio (φ) spiral volume
   // with enforced minimum 3D separation so the network never clumps or crowds
-  const networkCount = 52;
+  const networkCount = 36;
   const minSeparation = 235;
 
   for (let i = 0; i < networkCount; i++) {
@@ -681,7 +681,7 @@ export function createCosmosEngine({
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
@@ -1372,7 +1372,7 @@ export function createCosmosEngine({
     lastPointerY = e.clientY;
 
     if (draggedNodeIdx !== -1) {
-      if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 5) {
+      if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 14) {
         dragMoved = true;
       }
       if (dragMoved) {
@@ -1395,7 +1395,7 @@ export function createCosmosEngine({
     }
 
     if (isRotatingGlobe) {
-      if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 4) {
+      if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 10) {
         dragMoved = true;
       }
       const dRotY = dx * 0.0056;
